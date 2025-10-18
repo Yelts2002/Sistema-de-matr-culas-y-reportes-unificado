@@ -1,0 +1,61 @@
+{% extends 'base_matriculas.html' %}
+
+{% block title %}Detalle de Matrícula{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10 bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+
+    <!-- Encabezado -->
+    <div class="bg-gradient-to-r from-blue-700 to-indigo-600 text-white px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
+        <h2 class="text-2xl font-bold flex items-center gap-2">
+            <i class="bi bi-journal-check text-3xl"></i>
+            Detalle de Matrícula
+        </h2>
+        <span class="bg-white/90 text-gray-800 text-sm font-semibold px-3 py-1 rounded-lg shadow-sm">
+            Código: {{ matricula.codigo }}
+        </span>
+    </div>
+
+    <!-- Cuerpo -->
+    <div class="p-6 space-y-6">
+
+        <div class="bg-gray-50 rounded-xl shadow-sm p-5 hover:shadow-md transition-shadow">
+            <h5 class="text-gray-800 font-semibold mb-3 flex items-center gap-2">
+                <i class="bi bi-person-badge-fill text-green-600"></i>
+                Información del Alumno
+            </h5>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
+                <p><span class="font-medium">Alumno:</span> {{ matricula.alumno.nombres_completos }}</p>
+                <p><span class="font-medium">Apoderado:</span> {{ matricula.apoderado.nombre_completo }}</p>
+                <p><span class="font-medium">Ciclo:</span> {{ matricula.ciclo }}</p>
+                <p><span class="font-medium">Turno:</span> {{ matricula.turno }}</p>
+                <p><span class="font-medium">Horario:</span> {{ matricula.horario }}</p>
+                <p><span class="font-medium">Fecha de Matrícula:</span> {{ matricula.fecha_matricula|date:"d/m/Y" }}</p>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="flex flex-col md:flex-row justify-between items-center mt-8 gap-4 border-t pt-4">
+            <a href="{% url 'matriculas:matricula_list' %}"
+               class="inline-flex items-center gap-2 bg-gray-600 hover:bg-gray-700 text-white px-5 py-2 rounded-lg shadow transition">
+                <i class="bi bi-arrow-left-short text-lg"></i>
+                Volver
+            </a>
+
+            <div class="flex flex-wrap justify-center gap-2">
+                <a href="{% url 'matriculas:matricula_update' matricula.pk %}"
+                   class="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg shadow transition">
+                    <i class="bi bi-pencil-square"></i>
+                    Editar
+                </a>
+
+                <a href="{% url 'matriculas:ficha_matricula_pdf' matricula.pk %}" target="_blank"
+                   class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg shadow transition">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                    Generar Ficha
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

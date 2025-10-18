@@ -1,0 +1,133 @@
+{% extends 'base_matriculas.html' %}
+{% load form_tags_mat %}
+
+{% block title %}Detalle del Alumno{% endblock %}
+
+{% block content %}
+<div class="container mx-auto mt-10 px-4">
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+
+        <!-- Encabezado -->
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-600 text-white px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
+            <h4 class="text-2xl font-bold flex items-center gap-2">
+                <i class="bi bi-mortarboard-fill text-3xl"></i>
+                Detalle del Alumno
+            </h4>
+            <span class="bg-white/90 text-gray-800 text-sm font-semibold px-3 py-1 rounded-lg shadow-sm">
+                Código: {{ alumno.codigo }}
+            </span>
+        </div>
+
+        <!-- Contenido -->
+        <div class="p-6 space-y-6">
+
+            <!-- Información General -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Información Personal -->
+                <div class="bg-gray-50 rounded-xl shadow-sm p-5 hover:shadow-md transition-shadow">
+                    <h5 class="text-gray-800 font-semibold mb-3 flex items-center gap-2">
+                        <i class="bi bi-person-fill text-blue-600 text-lg"></i>
+                        Información Personal
+                    </h5>
+                    <div class="space-y-1 text-gray-700">
+                        <p><span class="font-medium">Nombre:</span> {{ alumno.nombres_completos }}</p>
+                        <p><span class="font-medium">DNI:</span> {{ alumno.dni }}</p>
+                        <p><span class="font-medium">Sexo:</span> {{ alumno.get_sexo_display }}</p>
+                        <p><span class="font-medium">Fecha de Nacimiento:</span> {{ alumno.fecha_nacimiento|date:"d/m/Y" }}</p>
+                    </div>
+                </div>
+
+                <!-- Información Académica y Contacto -->
+                <div class="bg-gray-50 rounded-xl shadow-sm p-5 hover:shadow-md transition-shadow">
+                    <h5 class="text-gray-800 font-semibold mb-3 flex items-center gap-2">
+                        <i class="bi bi-book-half text-indigo-600 text-lg"></i>
+                        Académico & Contacto
+                    </h5>
+                    <div class="space-y-1 text-gray-700">
+                        <p><span class="font-medium">Celular:</span> {{ alumno.celular_llamadas }}</p>
+                        <p><span class="font-medium">WhatsApp:</span> {{ alumno.numero_whatsapp }}</p>
+                        <p><span class="font-medium">Grado de Estudios:</span> {{ alumno.get_grado_estudios_display }}
+                        </p>
+                        <p><span class="font-medium">Colegio:</span> {{ alumno.colegio_de_procedencia }}</p>
+                        <p><span class="font-medium">Carrera Tentativa:</span> {{ alumno.carrera_tentativa }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fotografías -->
+            <div class="bg-gray-50 rounded-xl shadow-sm p-5 hover:shadow-md transition-shadow">
+                <h5 class="text-gray-800 font-semibold mb-4 flex items-center gap-2">
+                    <i class="bi bi-camera-fill text-sky-600 text-lg"></i>
+                    Fotografías
+                </h5>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                    {% if alumno.foto_previa %}
+                    <div>
+                        <p class="font-medium mb-2 text-gray-700">Foto Previa</p>
+                        <img src="{{ alumno.foto_previa.url }}" class="mx-auto rounded-xl shadow h-48 object-cover">
+                    </div>
+                    {% endif %}
+                    {% if alumno.foto_frente %}
+                    <div>
+                        <p class="font-medium mb-2 text-gray-700">Foto de Frente</p>
+                        <img src="{{ alumno.foto_frente.url }}" class="mx-auto rounded-xl shadow h-48 object-cover">
+                    </div>
+                    {% endif %}
+                    {% if alumno.foto_corte %}
+                    <div>
+                        <p class="font-medium mb-2 text-gray-700">Foto con Corte</p>
+                        <img src="{{ alumno.foto_corte.url }}" class="mx-auto rounded-xl shadow h-48 object-cover">
+                    </div>
+                    {% endif %}
+
+                    {% if not alumno.foto_previa and not alumno.foto_frente and not alumno.foto_corte %}
+                    <div class="col-span-full">
+                        <p class="text-gray-500 italic">No hay fotografías registradas.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="flex flex-col md:flex-row justify-between items-center mt-8 gap-4 border-t pt-4">
+                <a href="{% url 'matriculas:alumno_list' %}"
+                    class="inline-flex items-center gap-2 bg-gray-600 hover:bg-gray-700 text-white px-5 py-2 rounded-lg shadow transition">
+                    <i class="bi bi-arrow-left-short text-lg"></i>
+                    Volver
+                </a>
+
+                <div class="flex flex-wrap justify-center gap-2">
+                    <a href="{% url 'matriculas:alumno_update' alumno.pk %}"
+                        class="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg shadow transition">
+                        <i class="bi bi-pencil-square"></i>
+                        Editar
+                    </a>
+
+                    <a href="{% url 'matriculas:asignar_apoderado' alumno.pk %}"
+                        class="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg shadow transition">
+                        <i class="bi bi-person-plus-fill"></i>
+                        Asignar Apoderado
+                    </a>
+
+                    {% if tiene_matricula %}
+                    <a href="{% url 'matriculas:matricula_detail' matricula.pk %}"
+                        class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg shadow transition">
+                        <i class="bi bi-journal-check"></i>
+                        Ver Matrícula
+                    </a>
+                    {% else %}
+                    <a href="{% url 'matriculas:matricula_create' %}?alumno_id={{ alumno.pk }}"
+                        class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow transition">
+                        <i class="bi bi-journal-plus"></i>
+                        Matricular
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

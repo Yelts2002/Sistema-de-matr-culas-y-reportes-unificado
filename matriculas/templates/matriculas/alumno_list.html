@@ -1,0 +1,116 @@
+{% extends 'base_matriculas.html' %}
+
+{% block title %}Lista de Alumnos{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Lista de Alumnos</h1>
+    <a href="{% url 'matriculas:alumno_create' %}"
+        class="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 shadow-sm transition-all duration-200 hover:shadow-md">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Nuevo Alumno
+    </a>
+</div>
+
+<!-- Buscador -->
+<form method="get" class="mb-4">
+    <div class="flex rounded-md shadow-sm">
+        <input type="text" name="search"
+            class="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:ring-indigo-500 focus:border-indigo-500"
+            placeholder="Buscar por nombre, DNI o código" value="{{ request.GET.search }}">
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-r-md hover:bg-blue-700 transition">
+            Buscar
+        </button>
+    </div>
+</form>
+
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-800">
+                <tr>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Código</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Nombre Completo</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">DNI</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Grado</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Celular</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Estado</th>
+                    <th class="px-4 py-3 text-center text-sm font-semibold text-white uppercase tracking-wider">Gestión</th>
+                </tr>
+            </thead>
+
+            <tbody class="bg-white divide-y divide-gray-200 text-base text-gray-800">
+                {% for alumno in object_list %}
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="px-4 py-3 font-semibold">{{ alumno.codigo }}</td>
+                    <td class="px-4 py-3">{{ alumno.nombres_completos }}</td>
+                    <td class="px-4 py-3">{{ alumno.dni }}</td>
+                    <td class="px-4 py-3">{{ alumno.get_grado_estudios_display }}</td>
+                    <td class="px-4 py-3">{{ alumno.celular_llamadas }}</td>
+
+                    <!-- Estado -->
+                    <td class="px-4 py-3">
+                        <span class="inline-flex px-2.5 py-1 text-sm font-medium rounded-full
+                            {% if alumno.activo %} bg-green-100 text-green-800
+                            {% else %} bg-red-100 text-red-800 {% endif %}">
+                            {{ alumno.activo|yesno:"Activo,Inactivo" }}
+                        </span>
+                    </td>
+
+                    <!-- Gestión -->
+                    <td class="px-4 py-3 text-center min-w-[120px]">
+                        <div class="flex justify-center gap-2">
+                            <!-- Ver -->
+                            <a href="{% url 'matriculas:alumno_detail' alumno.pk %}"
+                               class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg" title="Ver detalles">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7
+                                        c-1.274 4.057-5.064 7-9.542 7s-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </a>
+
+                            <!-- Editar -->
+                            <a href="{% url 'matriculas:alumno_update' alumno.pk %}"
+                               class="p-2 text-amber-600 hover:bg-amber-50 rounded-lg" title="Editar">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414
+                                        a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </a>
+
+                            <!-- Eliminar -->
+                            <button data-id="{{ alumno.id }}" data-nombre="{{ alumno.nombres_completos }}"
+                                class="p-2 text-red-600 hover:bg-red-50 rounded-lg btn-delete-alumno" title="Eliminar">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5
+                                        4v6m4-6v6m1-10V4a1 1 0 00-1-1H9a1 1 0 00-1
+                                        1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="px-4 py-12 text-center text-gray-500">
+                        <p class="text-lg font-medium">No hay alumnos registrados</p>
+                        {% if request.GET.search %}
+                        <p class="text-sm text-gray-400">Intenta con otros términos de búsqueda</p>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

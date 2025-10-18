@@ -1,0 +1,143 @@
+{% extends 'base_matriculas.html' %}
+
+{% block title %}Lista de Apoderados{% endblock %}
+
+{% block content %}
+
+    <!-- Título y botón -->
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-3xl font-bold text-gray-900">Lista de Apoderados</h1>
+        <a href="{% url 'matriculas:apoderado_create' %}"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 shadow-sm transition-all duration-200 hover:shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Nuevo Apoderado
+        </a>
+    </div>
+
+    <!-- Buscador -->
+    <form method="get" class="mb-4">
+        <div class="flex rounded-md shadow-sm">
+            <input type="text" name="search" placeholder="Buscar por nombre, DNI o código"
+                value="{{ request.GET.search }}"
+                class="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:ring-indigo-500 focus:border-indigo-500">
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-r-md hover:bg-blue-700 transition">
+                Buscar
+            </button>
+        </div>
+    </form>
+
+    <!-- Tabla de Apoderados -->
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-800">
+                    <tr>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Código</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Nombre</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">DNI</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Celular</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Parentesco</th>
+                        <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Alumnos</th>
+                        <th class="px-4 py-3 text-center text-sm font-semibold text-white uppercase tracking-wider">Gestión</th>
+                    </tr>
+                </thead>
+
+                <tbody class="bg-white divide-y divide-gray-200 text-base text-gray-800">
+                    {% for apoderado in apoderados %}
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-4 py-3 font-semibold">{{ apoderado.codigo }}</td>
+                        <td class="px-4 py-3">{{ apoderado.nombre_completo }}</td>
+                        <td class="px-4 py-3">{{ apoderado.dni }}</td>
+                        <td class="px-4 py-3">{{ apoderado.celular }}</td>
+                        <td class="px-4 py-3">{{ apoderado.parentesco }}</td>
+
+                        <td class="px-4 py-3">
+                            {% for alumno in apoderado.alumnos.all %}
+                            <span class="inline-flex px-2.5 py-1 text-sm font-medium rounded-full bg-blue-100 text-blue-800 mr-1 mb-1">
+                                {{ alumno.nombres_completos }}
+                            </span>
+                            {% empty %}
+                            <span class="italic text-gray-400 text-sm">Sin alumnos</span>
+                            {% endfor %}
+                        </td>
+
+                        <!-- Gestión -->
+                        <td class="px-4 py-3 text-center min-w-[120px]">
+                            <div class="flex justify-center gap-2">
+                                <!-- Ver -->
+                                <a href="{% url 'matriculas:apoderado_detail' apoderado.pk %}" 
+                                class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg" title="Ver detalles">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                            d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 
+                                            4.057-5.064 7-9.542 7s-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </a>
+
+                                <!-- Editar -->
+                                <a href="{% url 'matriculas:apoderado_update' apoderado.pk %}" 
+                                class="p-2 text-amber-600 hover:bg-amber-50 rounded-lg" title="Editar">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 
+                                            002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 
+                                            2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                    </svg>
+                                </a>
+
+                                <!-- Eliminar -->
+                                <button data-id="{{ apoderado.id }}" data-nombre="{{ apoderado.nombre_completo }}"
+                                    class="p-2 text-red-600 hover:bg-red-50 rounded-lg btn-delete-apoderado" title="Eliminar">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                            d="M19 7l-.867 12.142A2 2 0 
+                                            0116.138 21H7.862a2 2 0 01-1.995-1.858L5 
+                                            7m5 4v6m4-6v6m1-10V4a1 1 0 
+                                            00-1-1H9a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="px-4 py-12 text-center text-gray-500">
+                            <p class="text-lg font-medium">No hay apoderados registrados</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Paginación -->
+    {% if is_paginated %}
+    <div class="mt-6 flex justify-center space-x-2">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"
+            class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400">Anterior</a>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+        <a href="?page={{ num }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}" class="px-3 py-1 rounded 
+          {% if page_obj.number == num %}
+              bg-indigo-600 text-white
+          {% else %}
+              bg-gray-200 text-gray-800
+          {% endif %}
+          hover:bg-indigo-500 hover:text-white">
+            {{ num }}
+        </a>
+
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"
+            class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400">Siguiente</a>
+        {% endif %}
+    </div>
+    {% endif %}
+{% endblock %}

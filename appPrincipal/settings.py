@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'login',
     'reportesRobert',
+    'matriculas'
 ]
 
 MIDDLEWARE = [
@@ -85,11 +86,11 @@ WSGI_APPLICATION = 'appPrincipal.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.getenv('DATABASE_NAME'),
-        'USER': os.getenv('DATABASE_USER'),
-        'PASSWORD': os.getenv('DATABASE_PASSWORD'),
-        'HOST': os.getenv('DATABASE_HOST', 'localhost'),
-        'PORT': os.getenv('DATABASE_PORT', '3306'),
+        'NAME': 'robert_reportes',
+        'USER': 'rh2025',
+        'PASSWORD': 'rh2025',
+        'HOST': 'localhost',
+        'PORT': '3306',
     }
 }
 
@@ -148,7 +149,10 @@ LOGIN_URL = '/reportes/accounts/login/'
 LOGIN_REDIRECT_URL = '/reportes/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
-
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'login/static'),
+    os.path.join(BASE_DIR, 'matriculas/static'),
+]
 
 
 
