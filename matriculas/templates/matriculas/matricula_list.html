@@ -48,27 +48,27 @@
         <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-800">
                 <tr>
-                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Código</th>
-                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Alumno</th>
-                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Apoderado</th>
-                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Ciclo</th>
-                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Estado</th>
-                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Turno</th>
-                    <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Horario</th>
-                    <th class="px-4 py-3 text-center text-sm font-semibold text-white uppercase tracking-wider">Gestión</th>
-                    <th class="px-4 py-3 text-center text-sm font-semibold text-white uppercase tracking-wider">Ficha</th>
-                    <th class="px-4 py-3 text-center text-sm font-semibold text-white uppercase tracking-wider">WhatsApp padre</th>
-                    <th class="px-4 py-3 text-center text-sm font-semibold text-white uppercase tracking-wider">WhatsApp alumno</th>                    
+                    <th class="px-3 py-2 text-left text-sm font-semibold text-white uppercase tracking-wider">Código</th>
+                    <th class="px-3 py-2 text-left text-sm font-semibold text-white uppercase tracking-wider">Alumno</th>
+                    <th class="px-3 py-2 text-left text-sm font-semibold text-white uppercase tracking-wider">Apoderado</th>
+                    <th class="px-3 py-2 text-left text-sm font-semibold text-white uppercase tracking-wider">Ciclo</th>
+                    <th class="px-3 py-2 text-left text-sm font-semibold text-white uppercase tracking-wider">Estado</th>
+                    <th class="px-3 py-2 text-left text-sm font-semibold text-white uppercase tracking-wider">Turno</th>
+                    <th class="px-3 py-2 text-left text-sm font-semibold text-white uppercase tracking-wider">Horario</th>
+                    <th class="px-3 py-2 text-center text-sm font-semibold text-white uppercase tracking-wider">Gestión</th>
+                    <th class="px-3 py-2 text-center text-sm font-semibold text-white uppercase tracking-wider">Ficha</th>
+                    <th class="px-3 py-2 text-center text-sm font-semibold text-white uppercase tracking-wider">WhatsApp padre</th>
+                    <th class="px-3 py-2 text-center text-sm font-semibold text-white uppercase tracking-wider">WhatsApp alumno</th>                    
                 </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-200 text-base text-gray-800">
                 {% for matricula in matriculas %}
                 <tr class="hover:bg-gray-50 transition-colors">
-                    <td class="px-4 py-3 font-semibold">{{ matricula.codigo }}</td>
-                    <td class="px-4 py-3">{{ matricula.alumno.nombres_completos }}</td>
-                    <td class="px-4 py-3">{{ matricula.apoderado.nombre_completo }}</td>
-                    <td class="px-4 py-3">{{ matricula.ciclo }}</td>
-                    <td class="px-4 py-3">
+                    <td class="px-3 py-2 font-semibold">{{ matricula.codigo }}</td>
+                    <td class="px-3 py-2">{{ matricula.alumno.nombres_completos }}</td>
+                    <td class="px-3 py-2">{{ matricula.apoderado.nombre_completo }}</td>
+                    <td class="px-3 py-2">{{ matricula.ciclo }}</td>
+                    <td class="px-3 py-2">
                         <span class="inline-flex px-2.5 py-1 text-sm font-medium rounded-full
                             {% if matricula.estado == 'activo' %}bg-green-100 text-green-800
                             {% elif matricula.estado == 'inactivo' %}bg-red-100 text-red-800
