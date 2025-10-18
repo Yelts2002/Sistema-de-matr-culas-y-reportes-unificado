@@ -300,7 +300,7 @@ class ApoderadoListView(LoginRequiredMixin, ListView):
                 models.Q(dni__icontains=search_query) |
                 models.Q(codigo__icontains=search_query)
             )
-        return queryset
+        return queryset.order_by('nombre_completo')
 
 class ApoderadoCreateView(LoginRequiredMixin, CreateView):
     model = Apoderado
@@ -497,7 +497,7 @@ class MatriculaListView(LoginRequiredMixin, ListView):
                 models.Q(alumno__nombres_completos__icontains=search_query) |
                 models.Q(codigo__icontains=search_query)
             )
-        return queryset
+        return queryset.order_by('codigo')
 
 class MatriculaCreateView(LoginRequiredMixin, CreateView):
     model = Matricula
